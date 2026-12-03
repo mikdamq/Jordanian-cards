@@ -1,4 +1,5 @@
 """Blog: index copy and articles. Blocks: ('p'|'h2'|'tip', {ar, en}) or ('ul'|'ol', [{ar, en}, ...])."""
+from cards_data import TOTAL, ar
 B = {
   'title': {'ar': 'مدونة ولا كلمة: أفكار سهرات وألعاب للعيلة والصحاب', 'en': 'Wala Kelmeh Blog: Game Night Ideas for Family and Friends'},
   'desc': {'ar': 'مقالات من فريق ولا كلمة عن ألعاب السهرات، قواعد لعبة التمثيل، وأفكار للمناسبات والعطل مع العيلة والصحاب.',
@@ -26,8 +27,8 @@ POSTS = [
    ('p', {'ar': 'السهرة الحلوة ما بدها أكل كثير ولا ترتيبات. بدها لعبة بتكسر الجليد، بتضحّك الصغير والكبير، وبتخلّي الكل يحط الجوال على جنب. هاي ٧ ألعاب جرّبناها بسهراتنا، ورتّبناها من الأسهل للأحماس.',
           'en': 'A great night in doesn’t need a feast or big plans. It needs a game that breaks the ice, makes young and old laugh, and gets everyone to put their phones down. Here are seven games we’ve tried at our own gatherings, from the easiest to the most heated.'}),
    ('h2', {'ar': '١. التمثيل (ولا كلمة)', 'en': '1. Charades (Wala Kelmeh)'}),
-   ('p', {'ar': 'واحد بمثّل كلمة بالحركات بس، وفريقه بحاول يحزر قبل ما يخلص الوقت. ما في لعبة بتجمع الأعمار كلها متلها. لعبة «ولا كلمة» بتعطيك ٥١٠ بطاقة أردنية وعربية جاهزة، من المنسف للجاهة، فما بتحتاج تفكّر بكلمات.',
-          'en': 'One player acts out a word with gestures only while their team races to guess. No game brings every age together quite like it. Wala Kelmeh gives you 510 ready-made Jordanian and Arab cards, from mansaf to the jaha, so nobody has to think up words.'}),
+   ('p', {'ar': f'واحد بمثّل كلمة بالحركات بس، وفريقه بحاول يحزر قبل ما يخلص الوقت. ما في لعبة بتجمع الأعمار كلها متلها. لعبة «ولا كلمة» بتعطيك {ar(TOTAL)} بطاقة أردنية وعربية جاهزة، من المنسف للجاهة، فما بتحتاج تفكّر بكلمات.',
+          'en': f'One player acts out a word with gestures only while their team races to guess. No game brings every age together quite like it. Wala Kelmeh gives you {TOTAL} ready-made Jordanian and Arab cards, from mansaf to the jaha, so nobody has to think up words.'}),
    ('tip', {'ar': 'نصيحة: ابلشوا بفئة سهلة مثل «حيوانات» أو «أكل وشرب»، وبعدين جرّبوا «حكي أردني» للتحدي.', 'en': 'Tip: start with an easy category like Animals or Food & Drink, then try Jordanian Sayings for a real challenge.'}),
    ('h2', {'ar': '٢. المافيا', 'en': '2. Mafia'}),
    ('p', {'ar': 'لعبة شك وكذب: في «مافيا» مخبّين بين الناس، والباقي لازم يكتشفوهم قبل ما يطلع الصبح. بتحتاج ٦ لاعبين أو أكثر، وواحد يكون الراوي.',
@@ -80,8 +81,8 @@ POSTS = [
    ('p', {'ar': 'في إشارات متّفق عليها بتوفّر وقت كثير: لفّ إيدك كأنك بتصوّر للفيلم، ارسم شاشة للمسلسل، امسك مايك للأغنية، ارفع أصابع لعدد الكلمات، وشدّ أذنك لـ«بشبه بالصوت». شرحناها كلها بصفحة «كيف تلعب».',
           'en': 'Agreed signals save a lot of time: crank a camera for a film, draw a screen for a series, hold a microphone for a song, raise fingers for the number of words, and tug your ear for “sounds like”. They’re all on our How to Play page.'}),
    ('h2', {'ar': 'كيف تختار الكلمات؟', 'en': 'Choosing words'}),
-   ('p', {'ar': 'أكبر مشكلة بلعبة التمثيل هي الكلمات: حدا لازم يكتبها، وغالباً بتطلع كلها صعبة أو كلها سهلة. الحل إنكم تخلطوا مستويات وفئات: أكل، أماكن، أفلام، مواقف يومية. وإذا ما بدكم تكتبوا، «ولا كلمة» فيها ٥١٠ بطاقة جاهزة بثلاث مستويات صعوبة، وكل بطاقة مكتوبة كمان بالحروف الإنجليزية.',
-          'en': 'The hardest part of charades is the words: someone has to write them, and they usually end up all too hard or all too easy. Mix difficulty levels and categories: food, places, films, everyday moments. Or skip the writing: Wala Kelmeh has 510 ready cards in three difficulty levels, each also written in Arabizi.'}),
+   ('p', {'ar': f'أكبر مشكلة بلعبة التمثيل هي الكلمات: حدا لازم يكتبها، وغالباً بتطلع كلها صعبة أو كلها سهلة. الحل إنكم تخلطوا مستويات وفئات: أكل، أماكن، أفلام، مواقف يومية. وإذا ما بدكم تكتبوا، «ولا كلمة» فيها {ar(TOTAL)} بطاقة جاهزة بثلاث مستويات صعوبة، وكل بطاقة مكتوبة كمان بالحروف الإنجليزية.',
+          'en': f'The hardest part of charades is the words: someone has to write them, and they usually end up all too hard or all too easy. Mix difficulty levels and categories: food, places, films, everyday moments. Or skip the writing: Wala Kelmeh has {TOTAL} ready cards in three difficulty levels, each also written in Arabizi.'}),
    ('tip', {'ar': 'نصيحة: المواقف (مثل «تستنى السرفيس» أو «قطعت الكهربا») أحلى من الكلمات المفردة، لأنها بتطلع أحلى تمثيل.', 'en': 'Tip: everyday moments (like “waiting for the service taxi” or “the power cut”) beat single words, because they make for the best acting.'}),
    ('h2', {'ar': 'أفكار تخلّي اللعبة أحلى', 'en': 'Ideas to make it better'}),
    ('ul', [{'ar': 'عالجبين: الجوال على جبين واحد والفريق كله بمثّل إله.', 'en': 'Heads up: the phone goes on one forehead and the whole team acts for them.'},

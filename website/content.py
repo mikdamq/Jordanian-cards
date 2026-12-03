@@ -23,25 +23,31 @@ CONSENT = {
   'label': {'ar': 'الإحصائيات', 'en': 'Analytics'},
 }
 
-CATEGORIES = [  # id, Arabic, English, cards
-    ('screen', 'أفلام ومسلسلات', 'Movies & TV', 40),
-    ('food', 'أكل وشرب', 'Food & Drink', 40),
-    ('places', 'أماكن', 'Places', 38),
-    ('life', 'مواقف أردنية', 'Jordanian Moments', 38),
-    ('sayings', 'حكي أردني', 'Jordanian Sayings', 38),
-    ('heritage', 'تراث وأغراض', 'Heritage', 38),
-    ('fun', 'رياضة وفن', 'Sports & Arts', 38),
-    ('animals', 'حيوانات', 'Animals', 25),
-    ('jobs', 'مهن', 'Jobs', 25),
-    ('office', 'جو الشغل', 'Office Life', 25),
-    ('weddings', 'أعراس ومناسبات', 'Weddings & Occasions', 25),
-    ('nineties', 'نوستالجيا التسعينات', '90s Nostalgia', 25),
-    ('amman', 'عمّان وأحيائها', 'Amman', 25),
-    ('ramadan', 'رمضان والعيد', 'Ramadan & Eid', 25),
-    ('actions', 'أفعال وحركات', 'Actions', 25),
-    ('shabab', 'باكيت الشباب', 'Shabab Pack', 40),
+from cards_data import COUNTS, TOTAL, N_CATS, ar
+
+CATEGORIES = [  # id, Arabic, English (card counts are added below from the game's data)
+    ('screen', 'أفلام ومسلسلات', 'Movies & TV'),
+    ('food', 'أكل وشرب', 'Food & Drink'),
+    ('places', 'أماكن', 'Places'),
+    ('life', 'مواقف أردنية', 'Jordanian Moments'),
+    ('sayings', 'حكي أردني', 'Jordanian Sayings'),
+    ('heritage', 'تراث وأغراض', 'Heritage'),
+    ('fun', 'رياضة وفن', 'Sports & Arts'),
+    ('animals', 'حيوانات', 'Animals'),
+    ('jobs', 'مهن', 'Jobs'),
+    ('office', 'جو الشغل', 'Office Life'),
+    ('weddings', 'أعراس ومناسبات', 'Weddings & Occasions'),
+    ('nineties', 'نوستالجيا التسعينات', '90s Nostalgia'),
+    ('amman', 'عمّان وأحيائها', 'Amman'),
+    ('ramadan', 'رمضان والعيد', 'Ramadan & Eid'),
+    ('actions', 'أفعال وحركات', 'Actions'),
+    ('shabab', 'باكيت الشباب', 'Shabab Pack'),
 ]
-TOTAL_CARDS = sum(c[3] for c in CATEGORIES)
+if {c[0] for c in CATEGORIES} != set(COUNTS):
+    raise SystemExit(f'Website categories and game categories differ: {sorted({c[0] for c in CATEGORIES} ^ set(COUNTS))}. '
+                     'Add or remove them in CATEGORIES (content.py), CAT and TIPS (content_cats.py).')
+CATEGORIES = [(cid, a, e, COUNTS[cid]) for cid, a, e in CATEGORIES]   # (id, Arabic, English, cards)
+TOTAL_CARDS = TOTAL
 
 T = {
   'lang_switch': {'ar': 'English', 'en': 'عربي'},
@@ -78,7 +84,7 @@ T = {
      {'ar': 'بدون فرق. واحد بمثّل والكل بجاوب، وأول واحد بعرفها بياخذ النقطة.', 'en': 'No teams. One acts, everyone shouts, and the first right answer takes the point.'},
      {'ar': '٢ لـ ١٢ لاعب', 'en': '2 to 12 players'}),
   ],
-  'cats_h': {'ar': f'{TOTAL_CARDS} بطاقة، ١٦ فئة', 'en': f'{TOTAL_CARDS} cards, 16 categories'},
+  'cats_h': {'ar': f'{ar(TOTAL)} بطاقة، {ar(N_CATS)} فئة', 'en': f'{TOTAL} cards, {N_CATS} categories'},
   'cats_p': {'ar': 'من المنسف للجاهة لنتايج التوجيهي. كل بطاقة بالعربي ومع كتابة بالحروف الإنجليزية.', 'en': 'From mansaf to the jaha to tawjihi results. Every card in Arabic, with Arabizi underneath.'},
   'cards_word': {'ar': 'بطاقة', 'en': 'cards'},
   'how_h': {'ar': 'كيف تلعب؟', 'en': 'How to play'},
@@ -112,12 +118,12 @@ T = {
   'skip': {'ar': 'تخطّى للمحتوى', 'en': 'Skip to content'},
   'about_h': {'ar': 'شو هي «ولا كلمة»؟', 'en': 'What is Wala Kelmeh?'},
   'about_p': {
-    'ar': '«ولا كلمة» لعبة تمثيل وتخمين أردنية مجانية، بتنلعب على الجوال من المتصفح أو كتطبيق. فيها ٥١٠ بطاقات بالعربي ومع كتابة بالحروف الإنجليزية (Arabizi)، موزّعة على ١٦ فئة، و٣ طرق للعب: تمثيل، عالجبين، ومين أسرع؟. انعملت بعمّان سنة ٢٠٢٦ لسهرات العيلة والصحاب، بالأردن وبكل مكان فيه عرب.',
-    'en': 'Wala Kelmeh (Arabic for “not a word”) is a free Jordanian charades and heads-up game for phones, played in the browser or installed as an app. It has 510 cards in Arabic with Arabizi transliteration, across 16 categories, and three ways to play: classic charades, heads up and who’s fastest. It was made in Amman in 2026 for family nights and friends’ gatherings, in Jordan and wherever Arabs live.'},
+    'ar': f'«ولا كلمة» لعبة تمثيل وتخمين أردنية مجانية، بتنلعب على الجوال من المتصفح أو كتطبيق. فيها {ar(TOTAL)} بطاقات بالعربي ومع كتابة بالحروف الإنجليزية (Arabizi)، موزّعة على {ar(N_CATS)} فئة، و٣ طرق للعب: تمثيل، عالجبين، ومين أسرع؟. انعملت بعمّان سنة ٢٠٢٦ لسهرات العيلة والصحاب، بالأردن وبكل مكان فيه عرب.',
+    'en': f'Wala Kelmeh (Arabic for “not a word”) is a free Jordanian charades and heads-up game for phones, played in the browser or installed as an app. It has {TOTAL} cards in Arabic with Arabizi transliteration, across {N_CATS} categories, and three ways to play: classic charades, heads up and who’s fastest. It was made in Amman in 2026 for family nights and friends’ gatherings, in Jordan and wherever Arabs live.'},
   'facts': [
     ({'ar': 'السعر', 'en': 'Price'}, {'ar': 'مجانية', 'en': 'Free'}),
     ({'ar': 'اللاعبين', 'en': 'Players'}, {'ar': 'من ٢ لـ ١٢', 'en': '2 to 12'}),
-    ({'ar': 'البطاقات', 'en': 'Cards'}, {'ar': '٥١٠ بطاقة، ١٦ فئة', 'en': '510 cards, 16 categories'}),
+    ({'ar': 'البطاقات', 'en': 'Cards'}, {'ar': f'{ar(TOTAL)} بطاقة، {ar(N_CATS)} فئة', 'en': f'{TOTAL} cards, {N_CATS} categories'}),
     ({'ar': 'اللغة', 'en': 'Language'}, {'ar': 'عربي، مع كتابة بالإنجليزي', 'en': 'Arabic, with Arabizi'}),
     ({'ar': 'الإنترنت', 'en': 'Internet'}, {'ar': 'مش ضروري بعد التثبيت', 'en': 'Not needed after install'}),
     ({'ar': 'من وين؟', 'en': 'Made in'}, {'ar': 'عمّان، الأردن', 'en': 'Amman, Jordan'}),

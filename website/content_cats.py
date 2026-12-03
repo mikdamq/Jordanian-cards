@@ -1,15 +1,16 @@
 """Categories index + one page per category."""
 import os, re
+from cards_data import load_cards, TOTAL, N_CATS, ar   # load_cards is used by build.py as CC.load_cards
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 C = {
-  'index_title': {'ar': 'فئات ولا كلمة: ٥١٠ بطاقة تمثيل أردنية بـ١٦ فئة', 'en': '510 Jordanian Charades Cards in 16 Categories | Wala Kelmeh'},
+  'index_title': {'ar': f'فئات ولا كلمة: {ar(TOTAL)} بطاقة تمثيل أردنية بـ{ar(N_CATS)} فئة', 'en': f'{TOTAL} Jordanian Charades Cards in {N_CATS} Categories | Wala Kelmeh'},
   'index_desc': {'ar': 'تصفّح فئات لعبة ولا كلمة: أكل أردني، أماكن، أفلام، أعراس، رمضان، نوستالجيا التسعينات وغيرها. شوف أمثلة من البطاقات واختار فئتك.',
                  'en': 'Browse the Wala Kelmeh categories: Jordanian food, places, movies, weddings, Ramadan, 90s nostalgia and more. See sample cards and pick your favourites.'},
   'index_crumb': {'ar': 'الفئات', 'en': 'Categories'},
   'index_h1': {'ar': 'فئات «ولا كلمة»', 'en': 'Wala Kelmeh categories'},
-  'index_answer': {'ar': '«ولا كلمة» فيها ٥١٠ بطاقة تمثيل موزّعة على ١٦ فئة، من الأكل الأردني والأماكن لنوستالجيا التسعينات وباكيت الشباب. كل بطاقة بالعربي ومع كتابة بالحروف الإنجليزية، وبتقدروا تختاروا الفئات اللي بدكم إياها قبل كل لعبة.',
-                   'en': 'Wala Kelmeh has 510 charades cards across 16 categories, from Jordanian food and places to 90s nostalgia and the Shabab pack. Every card is in Arabic with Arabizi, and you choose which categories to play before each game.'},
+  'index_answer': {'ar': f'«ولا كلمة» فيها {ar(TOTAL)} بطاقة تمثيل موزّعة على {ar(N_CATS)} فئة، من الأكل الأردني والأماكن لنوستالجيا التسعينات وباكيت الشباب. كل بطاقة بالعربي ومع كتابة بالحروف الإنجليزية، وبتقدروا تختاروا الفئات اللي بدكم إياها قبل كل لعبة.',
+                   'en': f'Wala Kelmeh has {TOTAL} charades cards across {N_CATS} categories, from Jordanian food and places to 90s nostalgia and the Shabab pack. Every card is in Arabic with Arabizi, and you choose which categories to play before each game.'},
   'cards_word': {'ar': 'بطاقة', 'en': 'cards'},
   'see_cards': {'ar': 'شوف البطاقات', 'en': 'See the cards'},
   'samples_h': {'ar': 'أمثلة من البطاقات', 'en': 'Sample cards'},
@@ -75,14 +76,6 @@ CAT = {
              'Wasta, broke at the end of the month, a ten-minute voice note, an Instagram story: the slightly cheekier Shabab pack.',
              'سهرات الصحاب والجامعة', 'Friends’ nights and university crowds'),
 }
-
-def load_cards():
-    s = open(os.path.join(HERE, '..', 'src', 'data', 'cards.ts'), encoding='utf-8').read()
-    raw = s[s.index('const RAW'):s.index('export const CARDS')]
-    out = {}
-    for m in re.finditer(r'\n  (\w+): \[(.*?)\n  \],', raw, re.S):
-        out[m.group(1)] = [(a, b, int(c)) for a, b, c in re.findall(r"\['([^']*)',\s*'([^']*)',\s*(\d)\]", m.group(2))]
-    return out
 
 def samples(cards, n=12):
     """The first easy cards, topped up with medium ones if a category has fewer easy cards."""
