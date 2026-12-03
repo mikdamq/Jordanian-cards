@@ -8,7 +8,7 @@ Twitter cards with a real image, JSON-LD (Organization, WebSite, SoftwareApplica
 FAQPage), one h1, landmarks, alt text on every image. Site-wide: robots.txt, sitemap.xml with hreflang,
 llms.txt for AI answer engines, favicons.
 """
-import html, json, os, re, shutil, sys
+import html, json, os, re, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, '..')
 sys.path.insert(0, os.path.join(REPO, 'brand', 'tools'))
@@ -24,7 +24,7 @@ PLAY = 'https://walakelmeh.com/play/' if PREVIEW else '/play/'
 OUT = os.path.join(HERE, 'out')
 STATIC = os.path.join(HERE, 'static')
 MASCOT_VB = '-24 -34 470 454'
-UPDATED = '2026-10-23'
+UPDATED = '2026-10-23'   # fallback when git history isn't available
 
 _n = [0]
 def uid(p):
@@ -151,7 +151,7 @@ def base_graph(c):
 
 def webpage(c, title, desc):
     return {'@type': 'WebPage', '@id': c.url + '#page', 'url': c.url, 'name': title, 'description': desc, 'inLanguage': c.lang,
-            'isPartOf': {'@id': SITE + '/#site'}, 'about': {'@id': SITE + '/#game'}, 'dateModified': UPDATED,
+            'isPartOf': {'@id': SITE + '/#site'}, 'about': {'@id': SITE + '/#game'}, 'dateModified': modified(c.key),
             'primaryImageOfPage': SITE + f'/assets/og-{c.lang}.png'}
 
 def breadcrumbs_ld(c, crumbs):
@@ -161,6 +161,40 @@ def breadcrumbs_ld(c, crumbs):
 def faq_ld(items, lang):
     return {'@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': q[lang], 'acceptedAnswer': {'@type': 'Answer', 'text': a[lang]}} for q, a in items]}
+
+# ---------- last-modified dates ----------
+# Each page's date is the last commit that changed its own content (not the template or CSS),
+# so search engines re-crawl a page only when what it says has changed. Needs full git history
+# (deploy.yml checks out with fetch-depth: 0); without it every page gets UPDATED.
+SOURCES = {
+    'home': ['website/content.py', 'src/data/cards.ts'],
+    'how': ['website/content_how.py'],
+    'categories': ['website/content_cats.py', 'src/data/cards.ts'],
+    'cafes': ['website/content_cafes.py'],
+    'stickers': ['website/content_stickers.py'],
+    'privacy': ['website/content_privacy.py'],
+    'blog': ['website/content_blog.py'],
+    'play': ['src', 'index.html', 'public'],
+}
+_dates = {}
+
+def git_date(paths):
+    key = tuple(paths)
+    if key not in _dates:
+        try:
+            out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', *paths], cwd=REPO,
+                                 capture_output=True, text=True, timeout=20).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            out = ''
+        _dates[key] = out or UPDATED
+    return _dates[key]
+
+def modified(key):
+    """YYYY-MM-DD the page last changed. Posts use their own 'updated' (or 'date') field."""
+    if key.startswith('post-'):
+        p = next(p for p in CB.POSTS if 'post-' + p['slug'] == key)
+        return p.get('updated', p['date'])
+    return git_date(SOURCES['categories'] if key.startswith('cat-') else SOURCES[key])
 
 # ---------- shared page parts ----------
 def head(c, title, desc, graph):
@@ -929,7 +963,7 @@ def post_page(p):
         if len(title) > 70: title = p['title'][lang]
         desc = p['desc'][lang]
         posting = {'@type': 'BlogPosting', '@id': c.url + '#post', 'headline': p['title'][lang], 'description': desc, 'inLanguage': lang,
-                   'datePublished': p['date'], 'dateModified': p['date'], 'wordCount': post_words(p, lang),
+                   'datePublished': p['date'], 'dateModified': modified(c.key), 'wordCount': post_words(p, lang),
                    'author': {'@type': 'Organization', 'name': L('author'), '@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'},
                    'image': SITE + f'/assets/og-{lang}.png', 'mainEntityOfPage': c.url, 'isPartOf': {'@type': 'Blog', '@id': c.abs('blog') + '#blog', 'url': c.abs('blog'), 'name': CB.B['h1'][lang]}}
         graph = base_graph(c) + [webpage(c, title, desc), breadcrumbs_ld(c, [(home_name, c.abs('home')), (L('crumb'), c.abs('blog')), (p['title'][lang], c.url)]), posting]
@@ -950,13 +984,66 @@ def sitemap():
     for key in BUILT:
         ar, en = SITE + '/' + PAGES[key], SITE + '/en/' + PAGES[key]
         for loc in (ar, en):
-            urls += (f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{UPDATED}</lastmod>\n'
+            urls += (f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{modified(key)}</lastmod>\n'
                      f'    <xhtml:link rel="alternate" hreflang="ar" href="{ar}"/>\n'
                      f'    <xhtml:link rel="alternate" hreflang="en" href="{en}"/>\n'
                      f'    <xhtml:link rel="alternate" hreflang="x-default" href="{ar}"/>\n  </url>\n')
-    urls += f'  <url>\n    <loc>{SITE}/play/</loc>\n    <lastmod>{UPDATED}</lastmod>\n  </url>\n'   # the game (Arabic only)
+    urls += f'  <url>\n    <loc>{SITE}/play/</loc>\n    <lastmod>{git_date(SOURCES["play"])}</lastmod>\n  </url>\n'   # the game (Arabic only)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '</urlset>\n')
+
+def sitemap_page():
+    """sitemap.html: the same addresses as sitemap.xml, grouped for people to read. Browsers show the
+    XML as raw code (Chrome no longer styles XML), so this is the page to open. Search engines use the XML."""
+    nav = T['nav']
+    name = {'home': {'ar': 'الرئيسية', 'en': 'Home'}, 'privacy': {'ar': 'الخصوصية', 'en': 'Privacy'}, **nav}
+    name.update({f'cat-{cid}': {'ar': ar, 'en': en} for cid, ar, en, _ in CATEGORIES})
+    name.update({f'post-{p["slug"]}': p['title'] for p in CB.POSTS})
+    groups = [('Main pages', [k for k in BUILT if k in name and not k.startswith(('cat-', 'post-'))]),
+              ('Categories', [k for k in BUILT if k.startswith('cat-')]),
+              ('Blog posts', [k for k in BUILT if k.startswith('post-')])]
+    def link(url):
+        return f'<a href="{url}">{html.escape(url[len(SITE):] or "/")}</a>'
+    sections = ''
+    for title, keys in groups:
+        rows = ''.join(f'<tr><td><b lang="ar" dir="rtl">{html.escape(name[k]["ar"])}</b><small>{html.escape(name[k]["en"])}</small></td>'
+                       f'<td>{link(SITE + "/" + PAGES[k])}</td><td>{link(SITE + "/en/" + PAGES[k])}</td><td class="d">{modified(k)}</td></tr>'
+                       for k in keys)
+        sections += f'<h2>{title} <span>{len(keys)}</span></h2><div class="wrap"><table><thead><tr><th>Page</th><th>Arabic</th><th>English</th><th>Updated</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    sections += (f'<h2>Game <span>1</span></h2><div class="wrap"><table><thead><tr><th>Page</th><th>Address</th><th>Updated</th></tr></thead><tbody>'
+                 f'<tr><td><b lang="ar" dir="rtl">اللعبة</b><small>The game (Arabic only)</small></td><td>{link(SITE + "/play/")}</td>'
+                 f'<td class="d">{git_date(SOURCES["play"])}</td></tr></tbody></table></div>')
+    total = sum(len(k) for _, k in groups)
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow"><title>Sitemap · ولا كلمة Wala Kelmeh</title>
+<style>
+:root {{ --bg: #f4ecdd; --surface: #fbf6ec; --line: #dccbae; --text: #2a1f1a; --muted: #7a6650; --red: #b5121b; color-scheme: light; }}
+@media (prefers-color-scheme: dark) {{ :root {{ --bg: #17110e; --surface: #231a15; --line: #3f3128; --text: #f4ecdd; --muted: #b5a28a; --red: #ec5f66; color-scheme: dark; }} }}
+* {{ box-sizing: border-box; }}
+body {{ margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }}
+main {{ max-width: 1000px; margin: 0 auto; padding: 32px 16px 48px; }}
+h1 {{ margin: 0 0 4px; font-size: 1.6rem; }}
+h2 {{ margin: 28px 0 10px; font-size: 1.1rem; }}
+h2 span {{ color: var(--muted); font-weight: 400; }}
+p {{ margin: 0; color: var(--muted); }}
+a {{ color: var(--red); text-decoration: none; word-break: break-all; }}
+a:hover {{ text-decoration: underline; }}
+.wrap {{ overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }}
+table {{ width: 100%; border-collapse: collapse; min-width: 600px; }}
+th, td {{ padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }}
+th {{ font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }}
+tr:last-child td {{ border-bottom: 0; }}
+td b {{ display: block; }}
+small {{ color: var(--muted); }}
+td.d {{ color: var(--muted); white-space: nowrap; }}
+</style></head>
+<body><main>
+<h1>ولا كلمة · Wala Kelmeh sitemap</h1>
+<p>{total + 1} pages ({total * 2 + 1} addresses with the English versions). Search engines read <a href="sitemap.xml">sitemap.xml</a>; this page shows the same list.</p>
+{sections}
+</main></body></html>
+'''
 
 def llms():
     """Plain-language summary for AI answer engines (llms.txt convention)."""
@@ -1005,6 +1092,7 @@ def build():
     write(os.path.join(OUT, '404.html'), not_found('ar'))
     write(os.path.join(OUT, 'robots.txt'), robots())
     write(os.path.join(OUT, 'sitemap.xml'), sitemap())
+    write(os.path.join(OUT, 'sitemap.html'), sitemap_page())
     write(os.path.join(OUT, 'llms.txt'), llms())
     for name, svg in ART_FILES.items():
         write(os.path.join(OUT, 'assets', 'art', name), svg)

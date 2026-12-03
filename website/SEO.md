@@ -23,14 +23,15 @@ This covers SEO (Google, Bing), AEO (answer boxes, voice assistants) and GEO (AI
 | File | Purpose |
 | --- | --- |
 | `robots.txt` | Allows everything, points to the sitemap |
-| `sitemap.xml` | Every page with its `hreflang` alternates and last-modified date |
+| `sitemap.xml` | Every page with its `hreflang` alternates and last-modified date. Each date is the last commit that changed that page's content (`SOURCES` in `build.py`); blog posts use their `date`, or `updated` when set. |
+| `sitemap.html` | The same list grouped for people to read (`noindex`). Open this one: browsers show `sitemap.xml` as raw code. |
 | `llms.txt` | A plain-language summary for AI crawlers: what the game is, facts, categories, FAQ |
 | Favicons | SVG, 32px PNG, Apple touch icon |
 
 ## What we need from Mikdam (when ready)
 
 1. ~~**Domain**~~ Done: walakelmeh.com on Namecheap hosting (see `docs/go-live.md`). All canonical, sitemap and social URLs already use it.
-2. **Google Search Console and Bing Webmaster Tools**: verify the domain and submit `sitemap.xml`. This takes about 10 minutes once the domain is live. I'll walk you through it.
+2. **Google Search Console**: ~~verify the domain and submit `sitemap.xml`~~ Done (Domain property, DNS record). **Bing Webmaster Tools**: still to do; import the site from Search Console.
 3. **Social accounts**: Instagram @walakelmeh is in the footer and the Organization `sameAs`. Add TikTok to `SOCIAL` in `content.py` once it exists.
 4. ~~**Public creator name**~~ Decided: the site names the brand and «فريق ولا كلمة» (The Wala Kelmeh Team) only, never one person.
 5. ~~**Analytics**~~ Done: GoatCounter (`walakelmeh.goatcounter.com`), cookie-free, always on, on the website and in the game. Site buttons count as `site/play` and `site/install`; game events: `game-start`, `category-pick`, `card-skip`, `turn-end`, `game-end`, `game-quit`, `share`, `install`. Google Analytics 4 and Microsoft Clarity load only after consent (one banner, one answer shared by site and game); set `GA_ID` and `CLARITY_ID` in `src/config.ts` to switch them on.
