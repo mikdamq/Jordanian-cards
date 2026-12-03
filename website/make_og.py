@@ -4,6 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build as B
 from logos import icon_C
+from cards_data import TOTAL, ar
 OUT = os.path.join(HERE, 'static', 'assets')
 TMP = os.path.join(HERE, 'out', '_og')
 os.makedirs(OUT, exist_ok=True); os.makedirs(TMP, exist_ok=True)
@@ -11,7 +12,7 @@ os.makedirs(OUT, exist_ok=True); os.makedirs(TMP, exist_ok=True)
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@800&family=Cairo:wght@600;800&display=swap">'
 def og(lang):
     tag = B.T['hero_h1'][lang]
-    sub = {'ar': 'لعبة التمثيل الأردنية · ٥١٠ بطاقة · مجانية', 'en': 'The Jordanian charades game · 510 cards · Free'}[lang]
+    sub = {'ar': f'لعبة التمثيل الأردنية · {ar(TOTAL)} بطاقة · مجانية', 'en': f'The Jordanian charades game · {TOTAL} cards · Free'}[lang]
     m = B.msvg(B.MOODS['wink'][2]('og'), B.MASCOT_VB)
     return f'''<!doctype html><html lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}"><head><meta charset="utf-8">{FONTS}<style>
 body{{margin:0;width:1200px;height:630px;overflow:hidden;background:#f4ecdd;font-family:Cairo,sans-serif;
