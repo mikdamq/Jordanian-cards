@@ -18,6 +18,10 @@ This covers SEO (Google, Bing), AEO (answer boxes, voice assistants) and GEO (AI
 | Speed | About 40 KB of HTML per page. Images and logos are cached files. Fonts are self-hosted (`static/assets/fonts/`), their `@font-face` rules inlined and the two main files preloaded. The header logo is a `<picture>`, so only the light or dark version downloads. |
 | Internal links | Header, category tiles and footer link every page. The language switch links to the twin page. |
 
+## Core keywords
+
+- **بدون كلام** (لعبة تمثيل بدون كلام، لعبة بدون كلام، تمثيل بدون كلام): a top search phrase for this kind of game. Used in the home title, description, eyebrow, the "What is" paragraph and an FAQ; the how-to-play title; the game page title and description; `llms.txt` and the game's JSON-LD `keywords`; and the article «ألعاب بدون كلام للسهرات» (`games-without-talking`). Use it naturally, never stuffed. Check Search Console → Performance → Queries for it about 4 weeks after each change.
+
 ## Site-wide files
 
 | File | Purpose |

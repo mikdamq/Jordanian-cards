@@ -60,11 +60,11 @@ T = {
   },
   'play': {'ar': 'يلا نلعب', 'en': 'Let’s play'},
   'install': {'ar': 'ثبّتها على جوالك', 'en': 'Install on your phone'},
-  'meta_title': {'ar': 'ولا كلمة: لعبة التمثيل الأردنية للسهرات', 'en': 'Wala Kelmeh: The Jordanian Charades Party Game'},
+  'meta_title': {'ar': 'ولا كلمة: لعبة تمثيل بدون كلام للسهرات الأردنية', 'en': 'Wala Kelmeh: The Jordanian Charades Party Game'},
   'meta_desc': {
-    'ar': 'مثّلها… بس ولا كلمة! لعبة تمثيل وتخمين أردنية بأكثر من ٥٠٠ بطاقة و٣ طرق للعب. مجانية، بدون حساب، وبتشتغل بدون إنترنت.',
+    'ar': 'مثّلها بدون كلام! لعبة تمثيل وتخمين أردنية بأكثر من ٥٠٠ بطاقة و٣ طرق للعب. مجانية، بدون حساب، وبتشتغل بدون إنترنت.',
     'en': 'Act it out, not a word! A Jordanian charades and heads-up game with 500+ cards and three ways to play. Free, no account, works offline.'},
-  'hero_eyebrow': {'ar': 'لعبة التمثيل الأردنية', 'en': 'The Jordanian charades game'},
+  'hero_eyebrow': {'ar': 'لعبة التمثيل بدون كلام', 'en': 'The Jordanian charades game'},
   'hero_h1': {'ar': 'مثّلها… بس ولا كلمة!', 'en': 'Act it out. Not a word.'},
   'hero_sub': {
     'ar': 'طلّع البطاقة، مثّلها بالحركات بس، وخلّي فريقك يحزر قبل ما يخلص الوقت. أكثر من ٥٠٠ بطاقة أردنية لسهرات العيلة والصحاب.',
@@ -109,6 +109,7 @@ T = {
   'stickers_cta': {'ar': 'شوف الستيكرات', 'en': 'See the stickers'},
   'faq_h': {'ar': 'أسئلة بتنسأل كثير', 'en': 'Questions people ask'},
   'faq': [
+    ({'ar': 'شو يعني لعبة تمثيل بدون كلام؟', 'en': 'What is a no-talking acting game?'}, {'ar': 'لاعب بياخذ بطاقة ويمثّل الكلمة بالإشارات والحركات بس، بدون كلام ولا صوت ولا تحريك شفايف، وفريقه بحاول يحزرها قبل ما يخلص الوقت. هاي هي «ولا كلمة»، وكل بطاقاتها من حياتنا بالأردن.', 'en': 'One player draws a card and acts out the word with gestures only, with no talking, sounds or mouthing, while their team tries to guess it before time runs out. That’s Wala Kelmeh, with cards from everyday Jordanian life.'}),
     ({'ar': 'هل اللعبة مجانية؟', 'en': 'Is it free?'}, {'ar': 'آه. اللعبة الأساسية بكل فئاتها مجانية دايماً، وما في إعلانات بنص اللعب. ممكن نضيف باكيتات خاصة بالمستقبل، وبتكون اختيارية.', 'en': 'Yes. The core game and all its categories are free forever, with no ads mid-game. Special packs may come later, always optional.'}),
     ({'ar': 'كيف بثبّتها على جوالي؟', 'en': 'How do I install it?'}, {'ar': 'افتح اللعبة واكبس «ثبّتها على جوالك». على أندرويد بتنثبّت بكبسة وحدة، وعلى آيفون بتورجيك الخطوتين: زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية». إذا فاتحها من انستغرام أو تيك توك، افتحها بالمتصفح أوّل. وقريباً على المتاجر.', 'en': 'Open the game and tap “Install on your phone” («ثبّتها على جوالك»). On Android it installs in one tap; on iPhone it shows you the two steps: Share, then “Add to Home Screen”. If you opened it from Instagram or TikTok, open it in your browser first. Store versions are coming soon.'}),
     ({'ar': 'بتشتغل بدون إنترنت؟', 'en': 'Does it work offline?'}, {'ar': 'آه، بعد أول مرة بتفتحها كل البطاقات بتنحفظ على جوالك.', 'en': 'Yes. After the first visit, every card is saved on your phone.'}),
@@ -118,7 +119,7 @@ T = {
   'skip': {'ar': 'تخطّى للمحتوى', 'en': 'Skip to content'},
   'about_h': {'ar': 'شو هي «ولا كلمة»؟', 'en': 'What is Wala Kelmeh?'},
   'about_p': {
-    'ar': f'«ولا كلمة» لعبة تمثيل وتخمين أردنية مجانية، بتنلعب على الجوال من المتصفح أو كتطبيق. فيها {ar(TOTAL)} بطاقات بالعربي ومع كتابة بالحروف الإنجليزية (Arabizi)، موزّعة على {ar(N_CATS)} فئة، و٣ طرق للعب: تمثيل، عالجبين، ومين أسرع؟. انعملت بعمّان سنة ٢٠٢٦ لسهرات العيلة والصحاب، بالأردن وبكل مكان فيه عرب.',
+    'ar': f'«ولا كلمة» لعبة تمثيل وتخمين أردنية بدون كلام، مجانية، بتنلعب على الجوال من المتصفح أو كتطبيق. فيها {ar(TOTAL)} بطاقات بالعربي ومع كتابة بالحروف الإنجليزية (Arabizi)، موزّعة على {ar(N_CATS)} فئة، و٣ طرق للعب: تمثيل، عالجبين، ومين أسرع؟. انعملت بعمّان سنة ٢٠٢٦ لسهرات العيلة والصحاب، بالأردن وبكل مكان فيه عرب.',
     'en': f'Wala Kelmeh (Arabic for “not a word”) is a free Jordanian charades and heads-up game for phones, played in the browser or installed as an app. It has {TOTAL} cards in Arabic with Arabizi transliteration, across {N_CATS} categories, and three ways to play: classic charades, heads up and who’s fastest. It was made in Amman in 2026 for family nights and friends’ gatherings, in Jordan and wherever Arabs live.'},
   'facts': [
     ({'ar': 'السعر', 'en': 'Price'}, {'ar': 'مجانية', 'en': 'Free'}),
