@@ -142,6 +142,7 @@ def base_graph(c):
     app = {'@type': ['SoftwareApplication', 'VideoGame'], '@id': SITE + '/#game', 'name': 'ولا كلمة — Wala Kelmeh',
            'alternateName': 'Wala Kelmeh', 'description': t('about_p', lang), 'url': SITE + '/play/',
            'applicationCategory': 'GameApplication', 'genre': ['Party game', 'Charades', 'Word game'],
+           'keywords': 'لعبة تمثيل بدون كلام, تمثيل بدون كلام, لعبة بدون كلام, charades, لعبة تمثيل أردنية',
            'operatingSystem': 'Web, Android', 'inLanguage': 'ar', 'playMode': 'MultiPlayer',
            'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 2, 'maxValue': 12},
            'gamePlatform': ['Web browser', 'Android'], 'countryOfOrigin': 'JO', 'datePublished': '2026-10',
@@ -1062,6 +1063,7 @@ def llms():
 - Price: free. No account. Works offline after install. No ads during play.
 - Players: 2 to 12. Teams: 2 to 4, or none. Turns: 30, 60 or 90 seconds. Rounds: 1 to 10.
 - Modes: classic charades (تمثيل), heads up (عالجبين), who's fastest (مين أسرع؟)
+- Also known as: لعبة تمثيل بدون كلام (a charades game without talking), لعبة بدون كلام, تمثيل بدون كلام
 - Made in Amman, Jordan, 2026. Contact: {CONTACT}
 - Instagram: {SOCIAL['Instagram']}
 

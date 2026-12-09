@@ -1,7 +1,7 @@
 """How to play page copy."""
 H = {
   'slug': 'how-to-play/',
-  'title': {'ar': 'كيف تلعب ولا كلمة؟ قواعد لعبة التمثيل خطوة بخطوة', 'en': 'How to Play Wala Kelmeh: Charades Rules Step by Step'},
+  'title': {'ar': 'كيف تلعب ولا كلمة؟ قواعد التمثيل بدون كلام خطوة بخطوة', 'en': 'How to Play Wala Kelmeh: Charades Rules Step by Step'},
   'desc': {'ar': 'قواعد ولا كلمة بالتفصيل: تجهيز اللعبة، طريقة اللعب بالتمثيل وعالجبين ومين أسرع؟، حساب النقاط، إشارات التمثيل، ونصايح للممثّل والفريق.',
            'en': 'The full Wala Kelmeh rules: setup, how to play classic charades, heads up and who’s fastest, scoring, charades signals, and tips for actors and guessers.'},
   'crumb': {'ar': 'كيف تلعب', 'en': 'How to play'},
