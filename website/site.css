@@ -427,3 +427,9 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline
 /* category acting tips */
 .tip-list { margin: 14px 0 0; padding-inline-start: 22px; display: grid; gap: 10px; font-size: 18px; line-height: 1.8; }
 .tip-list li::marker { color: var(--red-text); font-weight: 800; }
+
+/* about: founder letter */
+.about .letter p { margin: 0; max-width: 65ch; font-size: 18px; }
+.about .letter .sign { margin-top: 8px; }
+.about .letter .sign span { color: var(--muted); }
+.about .founder-links a { font-weight: 700; }

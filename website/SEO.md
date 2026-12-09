@@ -37,7 +37,7 @@ This covers SEO (Google, Bing), AEO (answer boxes, voice assistants) and GEO (AI
 1. ~~**Domain**~~ Done: walakelmeh.com on Namecheap hosting (see `docs/go-live.md`). All canonical, sitemap and social URLs already use it.
 2. **Google Search Console**: ~~verify the domain and submit `sitemap.xml`~~ Done (Domain property, DNS record). **Bing Webmaster Tools**: still to do; import the site from Search Console.
 3. **Social accounts**: Instagram @walakelmeh is in the footer and the Organization `sameAs`. Add TikTok to `SOCIAL` in `content.py` once it exists.
-4. ~~**Public creator name**~~ Decided: the site names the brand and «فريق ولا كلمة» (The Wala Kelmeh Team) only, never one person.
+4. **Public creator name**: Updated December 2026. The About page (`/about/`, `content_about.py`) carries a founder message signed by Mikdam Qandil, linking to mikdam.com and LinkedIn. JSON-LD has a `Person` (`#founder`) linked from the Organization's `founder`; `llms.txt` names him. No photo and no phone number. Everywhere else the site still speaks as «فريق ولا كلمة».
 5. ~~**Analytics**~~ Done: GoatCounter (`walakelmeh.goatcounter.com`), cookie-free, always on, on the website and in the game. Site buttons count as `site/play` and `site/install`; game events: `game-start`, `category-pick`, `card-skip`, `turn-end`, `game-end`, `game-quit`, `share`, `install`. Google Analytics 4 and Microsoft Clarity load only after consent (one banner, one answer shared by site and game); set `GA_ID` and `CLARITY_ID` in `src/config.ts` to switch them on.
 6. ~~**A brand email** on the new domain~~ Done: hello@walakelmeh.com is used everywhere.
 7. **Later**: real player quotes and a short gameplay video. Reviews and video both improve rich results and AI citations.

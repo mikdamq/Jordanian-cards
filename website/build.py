@@ -109,9 +109,10 @@ def art_img(kind, key, rows, label, pre, size=72):
 CSS = open(os.path.join(HERE, 'site.css'), encoding='utf-8').read()
 
 # ---------- routing ----------
-PAGES = {'home': '', 'how': 'how-to-play/', 'categories': 'categories/', 'cafes': 'cafes/', 'stickers': 'stickers/', 'privacy': 'privacy/', 'blog': 'blog/'}
+PAGES = {'home': '', 'how': 'how-to-play/', 'categories': 'categories/', 'cafes': 'cafes/', 'stickers': 'stickers/', 'privacy': 'privacy/', 'blog': 'blog/', 'about': 'about/'}
 PAGES.update({f'cat-{cid}': f'categories/{cid}/' for cid, *_ in CATEGORIES})
 import content_blog as CB
+from content_about import A as ABOUT, FOUNDER
 PAGES.update({f'post-{p["slug"]}': f'blog/{p["slug"]}/' for p in CB.POSTS})
 
 class Ctx:
@@ -136,7 +137,11 @@ def base_graph(c):
     lang = c.lang
     org = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'ولا كلمة', 'alternateName': ['Wala Kelmeh', 'Wala Kilmeh', 'Not a Word'],
            'url': SITE + '/', 'logo': SITE + '/assets/logo-512.png', 'email': CONTACT,
-           'foundingLocation': {'@type': 'Place', 'name': 'Amman, Jordan'}, 'sameAs': list(SOCIAL.values())}
+           'foundingLocation': {'@type': 'Place', 'name': 'Amman, Jordan'}, 'foundingDate': '2026', 'founder': {'@id': SITE + '/#founder'},
+           'sameAs': list(SOCIAL.values())}
+    founder = {'@type': 'Person', '@id': SITE + '/#founder', 'name': FOUNDER['name']['en'], 'alternateName': FOUNDER['name']['ar'],
+               'jobTitle': FOUNDER['job']['en'], 'url': FOUNDER['links'][0][1], 'sameAs': [u for _, u in FOUNDER['links']],
+               'homeLocation': {'@type': 'Place', 'name': 'Amman, Jordan'}}
     site = {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': 'ولا كلمة — Wala Kelmeh',
             'inLanguage': ['ar', 'en'], 'publisher': {'@id': SITE + '/#org'}}
     app = {'@type': ['SoftwareApplication', 'VideoGame'], '@id': SITE + '/#game', 'name': 'ولا كلمة — Wala Kelmeh',
@@ -148,7 +153,7 @@ def base_graph(c):
            'gamePlatform': ['Web browser', 'Android'], 'countryOfOrigin': 'JO', 'datePublished': '2026-10',
            'image': SITE + f'/assets/og-{lang}.png', 'publisher': {'@id': SITE + '/#org'},
            'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'JOD', 'availability': 'https://schema.org/InStock'}}
-    return [org, site, app]
+    return [org, founder, site, app]
 
 def webpage(c, title, desc):
     return {'@type': 'WebPage', '@id': c.url + '#page', 'url': c.url, 'name': title, 'description': desc, 'inLanguage': c.lang,
@@ -174,6 +179,7 @@ SOURCES = {
     'cafes': ['website/content_cafes.py'],
     'stickers': ['website/content_stickers.py'],
     'privacy': ['website/content_privacy.py'],
+    'about': ['website/content_about.py'],
     'blog': ['website/content_blog.py'],
     'play': ['src', 'index.html', 'public'],
 }
@@ -285,7 +291,7 @@ def crumbs_html(c, crumbs):
 def footer(c):
     lang = c.lang
     links = [(T['nav']['how'][lang], c.href('how')), (T['nav']['categories'][lang], c.href('categories')), (T['nav']['cafes'][lang], c.href('cafes')),
-             (T['nav']['stickers'][lang], c.href('stickers')), (T['nav']['blog'][lang], c.href('blog')), (t('privacy', lang), c.href('privacy')), (t('contact', lang), f'"mailto:{CONTACT}"')]
+             (T['nav']['stickers'][lang], c.href('stickers')), (T['nav']['blog'][lang], c.href('blog')), (ABOUT['crumb'][lang], c.href('about')), (t('privacy', lang), c.href('privacy')), (t('contact', lang), f'"mailto:{CONTACT}"')]
     nav = ''.join(f'<a href={h}>{n}</a>' for n, h in links)
     nav += ''.join(f'<a href="{u}" rel="me noopener" target="_blank" lang="en" dir="ltr">{n}</a>' for n, u in SOCIAL.items())
     if CONSENT_ON:
@@ -863,6 +869,31 @@ def privacy_page(c):
     graph = base_graph(c) + [page, breadcrumbs_ld(c, [(home_name, c.abs('home')), (L('crumb'), c.url)])]
     return head(c, title, desc, graph) + header(c) + '<main id="main">' + main + footer(c)
 
+# ---------- about ----------
+def about_page(c):
+    lang, pre, L = c.lang, c.pre, (lambda k: ABOUT[k][c.lang])
+    home_name = 'الرئيسية' if lang == 'ar' else 'Home'
+    letter = ''.join(f'<p>{p[lang]}</p>' for p in ABOUT['letter'])
+    links = ' · '.join(f'<a href="{u}" rel="noopener" target="_blank" lang="en" dir="ltr">{n}</a>' for n, u in FOUNDER['links'])
+    main = f'''<section class="page-hero"><div class="in">
+  {crumbs_html(c, [(home_name, 'home'), (L('crumb'), 'about')])}
+  <div class="page-hero-grid"><div class="page-hero-text"><h1>{L('h1')}</h1><p class="answer">{L('answer')}</p></div>
+  <div class="page-hero-art">{mascot_img('wave', lang, pre, eager=True, w=300)}</div></div></div></section>
+<div class="band" aria-hidden="true"></div>
+<div class="in doc about">
+  <div class="doc-body">
+    <section class="rule-block letter" aria-labelledby="letter-h"><h2 id="letter-h">{L('letter_h')}</h2>{letter}
+      <p class="sign"><b>{FOUNDER['name'][lang]}</b><br><span>{L('sign_role')}</span></p>
+      <p class="founder-links">{L('more')} {links}</p></section>
+    <section class="rule-block" id="contact"><h2>{L('contact_h')}</h2><p>{L('contact_p')} <a class="sel" dir="ltr" href="mailto:{CONTACT}">{CONTACT}</a></p></section>
+  </div>
+</div>
+{cta_band(c, L('cta_h'))}'''
+    title, desc = L('title'), L('desc')
+    page = webpage(c, title, desc); page['@type'] = 'AboutPage'; page['about'] = {'@id': SITE + '/#org'}; page['mainEntity'] = {'@id': SITE + '/#founder'}
+    graph = base_graph(c) + [page, breadcrumbs_ld(c, [(home_name, c.abs('home')), (L('crumb'), c.url)])]
+    return head(c, title, desc, graph) + header(c) + '<main id="main">' + main + footer(c)
+
 # ---------- 404 ----------
 class RootCtx(Ctx):
     """For a page served at any address (the 404): every link and asset is absolute."""
@@ -972,7 +1003,7 @@ def post_page(p):
         return h + header(c) + '<main id="main">' + main + footer(c)
     return render
 
-BUILT = {'home': home, 'how': how_page, 'categories': categories_page, 'cafes': cafes_page, 'stickers': stickers_page, 'privacy': privacy_page, 'blog': blog_index}
+BUILT = {'home': home, 'how': how_page, 'categories': categories_page, 'cafes': cafes_page, 'stickers': stickers_page, 'privacy': privacy_page, 'blog': blog_index, 'about': about_page}
 BUILT.update({f'post-{p["slug"]}': post_page(p) for p in CB.POSTS})
 BUILT.update({f'cat-{cid}': category_page(cid) for cid, *_ in CATEGORIES})
 
@@ -997,7 +1028,7 @@ def sitemap_page():
     """sitemap.html: the same addresses as sitemap.xml, grouped for people to read. Browsers show the
     XML as raw code (Chrome no longer styles XML), so this is the page to open. Search engines use the XML."""
     nav = T['nav']
-    name = {'home': {'ar': 'الرئيسية', 'en': 'Home'}, 'privacy': {'ar': 'الخصوصية', 'en': 'Privacy'}, **nav}
+    name = {'home': {'ar': 'الرئيسية', 'en': 'Home'}, 'privacy': {'ar': 'الخصوصية', 'en': 'Privacy'}, 'about': ABOUT['crumb'], **nav}
     name.update({f'cat-{cid}': {'ar': ar, 'en': en} for cid, ar, en, _ in CATEGORIES})
     name.update({f'post-{p["slug"]}': p['title'] for p in CB.POSTS})
     groups = [('Main pages', [k for k in BUILT if k in name and not k.startswith(('cat-', 'post-'))]),
@@ -1064,7 +1095,7 @@ def llms():
 - Players: 2 to 12. Teams: 2 to 4, or none. Turns: 30, 60 or 90 seconds. Rounds: 1 to 10.
 - Modes: classic charades (تمثيل), heads up (عالجبين), who's fastest (مين أسرع؟)
 - Also known as: لعبة تمثيل بدون كلام (a charades game without talking), لعبة بدون كلام, تمثيل بدون كلام
-- Made in Amman, Jordan, 2026. Contact: {CONTACT}
+- Made in Amman, Jordan, 2026, by founder {FOUNDER['name']['en']} ({FOUNDER['name']['ar']}), a UX/UI designer: {FOUNDER['links'][0][1]}. About: {SITE}/en/about/. Contact: {CONTACT}
 - Instagram: {SOCIAL['Instagram']}
 
 ## How to play
