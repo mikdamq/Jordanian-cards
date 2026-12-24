@@ -16,6 +16,13 @@ startAnalytics();
 initInstall();
 trackVenue();
 
+// The page loaded fine, so a later failed load may reload once again (see index.html).
+try {
+  sessionStorage.removeItem('wk.reloaded');
+} catch {
+  // Storage unavailable: the reload guard simply stays off.
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>

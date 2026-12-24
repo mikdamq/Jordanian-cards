@@ -24,6 +24,20 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@graph":[{"@type":["SoftwareApplication","VideoGame"],"@id":"https://walakelmeh.com/#game","name":"ولا كلمة — Wala Kelmeh","url":"https://walakelmeh.com/play/","applicationCategory":"GameApplication","operatingSystem":"Web, Android","inLanguage":"ar","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JOD"},"publisher":{"@type":"Organization","@id":"https://walakelmeh.com/#org","name":"ولا كلمة","url":"https://walakelmeh.com/"}},{"@type":"WebPage","@id":"https://walakelmeh.com/play/#page","url":"https://walakelmeh.com/play/","name":"العب ولا كلمة","inLanguage":"ar","isPartOf":{"@type":"WebSite","@id":"https://walakelmeh.com/#site","url":"https://walakelmeh.com/"},"about":{"@id":"https://walakelmeh.com/#game"}}]}
     </script>
+    <script>
+      // If the game's own code or styles fail to load (e.g. a page opened mid-upload), reload once.
+      addEventListener('error', function (e) {
+        var t = e.target, url = t && (t.src || t.href);
+        if (!url || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK') || url.indexOf(location.origin) !== 0 || url.indexOf('/assets/') < 0) return;
+        try {
+          if (sessionStorage.getItem('wk.reloaded')) return;
+          sessionStorage.setItem('wk.reloaded', '1');
+        } catch (_) {
+          return;
+        }
+        setTimeout(function () { location.reload(); }, 1200);
+      }, true);
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />

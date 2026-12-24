@@ -2,6 +2,7 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import {
   CategoryIcon,
   Confetti,
+  Fireworks,
   HeadsUpWord,
   InstallInvite,
   ReviewCard,
@@ -16,6 +17,7 @@ import { categoryById } from '../data/cards';
 import { currentCard, isLastTurn, newGame, reduce, sides, winners, type Game, type Settings } from '../game';
 import { useCountdown, useLandscape, useTilt, useWakeLock } from '../hooks';
 import { buildDeck, markSeen } from '../lib/deck';
+import { isFestive } from '../lib/season';
 import { feedback } from '../lib/feedback';
 import { loadList, save } from '../lib/storage';
 import { requestTiltPermission } from '../lib/tilt';
@@ -504,6 +506,7 @@ function Final({ g, startedAt, onHome, onReplay }: { g: Game; startedAt: number;
   return (
     <Screen className="center-screen final">
       <Confetti />
+      {isFestive() && <Fireworks />}
       {tie ? (
         <div className="final__tie">
           {top.map((i) => (
@@ -517,7 +520,7 @@ function Final({ g, startedAt, onHome, onReplay }: { g: Game; startedAt: number;
         </div>
       )}
       <h1 className="final__title">{tie ? 'تعادل!' : `مبروك يا ${champ.name}!`}</h1>
-      <p className="muted">{endedEarly ? 'خلصت البطاقات — لعبتوها كلها! 🔥' : tie ? 'ما حدا أحسن من حدا 😄' : 'نشامى والله! 🇯🇴'}</p>
+      <p className="muted">{endedEarly ? 'خلصت البطاقات — لعبتوها كلها! 🔥' : tie ? 'ما حدا أحسن من حدا 😄' : isFestive() ? 'نشامى والله! وكل سنة وانتو سالمين 🎆' : 'نشامى والله! 🇯🇴'}</p>
       <Standings g={g} />
       <div className="stack">
         <button className="btn btn--share btn--xl" onClick={share} disabled={sharing}>
