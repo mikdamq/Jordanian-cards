@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { CategoryIcon, ConsentBanner, InstallButton, Logo, Screen, TatreezBand, ThemeToggle } from '../components';
+import { CategoryIcon, ConsentBanner, InstallButton, Logo, Screen, Snowfall, TatreezBand, ThemeToggle, YearBadge } from '../components';
+import { arabicDigits, festiveYear, isFestive } from '../lib/season';
 import { consentNeeded } from '../lib/consent';
 import { CARDS, CATEGORIES } from '../data/cards';
 import type { ThemePref } from '../hooks';
@@ -14,8 +15,10 @@ interface Props {
 
 export function Home({ onPlay, onHowTo, theme, onTheme }: Props) {
   const [askAgain, setAskAgain] = useState(false);
+  const [festive] = useState(() => isFestive());
   return (
-    <Screen className="home">
+    <Screen className={`home ${festive ? 'home--festive' : ''}`}>
+      {festive && <Snowfall />}
       <div className="home__fabric" aria-hidden>
         <div className="fringe" />
       </div>
@@ -25,13 +28,16 @@ export function Home({ onPlay, onHowTo, theme, onTheme }: Props) {
 
       <div className="home__hero">
         <Logo />
-        <p className="home__tag">مثّلها وخلّي فريقك يحزر… بس ولا كلمة! 🤐</p>
+        {festive && <YearBadge year={arabicDigits(festiveYear())} />}
+        <p className="home__tag">
+          {festive ? 'سهرة راس السنة؟ مثّلوها… بس ولا كلمة! 🤐' : 'مثّلها وخلّي فريقك يحزر… بس ولا كلمة! 🤐'}
+        </p>
       </div>
 
       <TatreezBand cell={5} />
 
       <div className="home__patches" aria-hidden>
-        {CATEGORIES.slice(0, 8).map((c, i) => (
+        {(festive ? [...CATEGORIES.filter((c) => c.id === 'newyear'), ...CATEGORIES.slice(0, 7)] : CATEGORIES.slice(0, 8)).map((c, i) => (
           <span key={c.id} style={{ animationDelay: `${i * 0.06}s` }}>
             <CategoryIcon id={c.id} size={52} />
           </span>
