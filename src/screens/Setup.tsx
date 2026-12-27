@@ -5,6 +5,7 @@ import { CARDS, CATEGORIES, SHABAB, type CategoryId } from '../data/cards';
 import { DEFAULT_TEAMS, MAX_PLAYERS, MAX_ROUNDS, MAX_TEAMS, MIN_ROUNDS, playerAvatar, playerName, type Mode, type Settings, type Team } from '../game';
 import { eligibleCards } from '../lib/deck';
 import { feedback } from '../lib/feedback';
+import { isFestive } from '../lib/season';
 
 interface Props {
   settings: Settings;
@@ -24,6 +25,7 @@ const MODES: { id: Mode; title: string; desc: string }[] = [
 const countIn = (id: CategoryId) => CARDS.filter((c) => c.category === id).length;
 
 export function Setup({ settings, onChange, onStart, onBack, notice }: Props) {
+  const festive = isFestive();
   const [picking, setPicking] = useState<number | null>(null);
   const set = (patch: Partial<Settings>) => onChange({ ...settings, ...patch });
   const count = eligibleCards(settings.categories, settings.shabab).length;
@@ -181,6 +183,7 @@ export function Setup({ settings, onChange, onStart, onBack, notice }: Props) {
                   <b>{c.ar}</b>
                   <small>{countIn(c.id)} بطاقة</small>
                 </span>
+                {c.id === 'newyear' && festive && <span className="cat-tile__new">جديد ✨</span>}
                 <span className="cat-tile__check" aria-hidden>
                   ✓
                 </span>

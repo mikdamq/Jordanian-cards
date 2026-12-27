@@ -82,6 +82,22 @@ post('one-month', 'red', f'''<div class="band dark" style="top:0"></div>
 <p style="color:#ffd9d3">على كل سهرة، كل ضحكة، وكل بطاقة اقترحتوها</p></div>
 <img class="masc" src="{M('love')}" style="width:700px;bottom:100px;left:50%;transform:translateX(-50%)">{foot('red', False)}''')
 
+
+# ---------- New Year (shown 20 Dec to 7 Jan, like the game's festive look) ----------
+GOLD = 'background:linear-gradient(180deg,#f4d58a,#d9a93f);color:#5a3d06'
+def flake(x, y, size, color='#c9ccf2'):
+    """A cross-stitch snowflake, drawn like the game's stitches."""
+    rows = ['..b..', 'b.b.b', '.bbb.', 'b.b.b', '..b..']
+    d = ''.join(f'M{c+.17} {r+.17}L{c+.83} {r+.83}M{c+.83} {r+.17}L{c+.17} {r+.83}' for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == 'b')
+    return f'<svg viewBox="0 0 5 5" style="position:absolute;left:{x}px;top:{y}px;width:{size}px;opacity:.8"><path d="{d}" fill="none" stroke="{color}" stroke-width=".3" stroke-linecap="round"/></svg>'
+SNOW_POST = ''.join(flake(x, y, s) for x, y, s in ((60, 70, 70), (930, 90, 60), (140, 520, 46), (880, 470, 54), (980, 860, 40), (60, 1010, 44), (520, 980, 36)))
+SNOW_STORY = ''.join(flake(x, y, s) for x, y, s in ((70, 120, 80), (920, 160, 64), (160, 640, 50), (900, 620, 58), (60, 1180, 46), (960, 1260, 52), (500, 1560, 40)))
+post('new-year', 'night', f'''<div class="band" style="top:0"></div>{SNOW_POST}
+<div style="position:absolute;top:120px;left:0;right:0;text-align:center;display:grid;gap:18px"><span class="chip" style="justify-self:center;{GOLD}">✨ سنة حلوة ٢٠٢٧</span><h1 style="font-size:104px">سهرة راس السنة؟</h1><p>العبوا ولا كلمة مع العيلة والصحاب 🎆</p></div>
+<div class="card" style="position:absolute;top:620px;left:330px;right:100px;height:390px;transform:rotate(3deg)"><b style="font-size:82px">كستنا عالصوبة</b><span>Kastana 3as-Sobba</span></div>
+<p style="position:absolute;top:1060px;right:100px;font-weight:800;color:#ddae4a">❄️ فئة جديدة: راس السنة والشتوية</p>
+<img class="masc" src="{M('yay')}" style="width:390px;bottom:110px;left:30px">{foot('night', False)}''')
+
 # ---------- stories (1080x1920; keep the top 250px and bottom 300px clear) ----------
 S = []
 def story(name, theme, body):
@@ -111,6 +127,13 @@ story('thursday-night', 'night', f'''<div style="position:absolute;top:300px;lef
 story('install', 'cream', f'''<div style="position:absolute;top:290px;right:90px;left:90px;display:grid;gap:18px"><h1 style="font-size:96px">ثبّتها على جوالك</h1><p>وبتشتغل زي التطبيق، حتى بدون إنترنت.</p></div>
 <div style="position:absolute;top:720px;left:90px;right:90px;display:grid;gap:30px">{''.join(f'<div style="background:#fbf6ec;border:3px dashed #c7b08a;border-radius:34px;padding:30px 36px;display:grid;gap:8px"><h2 style="font-size:52px">{t}</h2><p style="font-size:36px">{d}</p></div>' for t, d in (('أندرويد', 'افتحوا walakelmeh.com واكبسوا «ثبّتها على جوالك»'), ('آيفون', 'من Safari: زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»')))}</div>
 <img class="masc" src="{M('card')}" style="width:340px;bottom:300px;left:70px">''')
+
+story('new-year', 'night', f'''{SNOW_STORY}
+<div style="position:absolute;top:290px;left:0;right:0;text-align:center;display:grid;gap:22px"><span class="chip" style="justify-self:center;{GOLD}">✨ سنة حلوة ٢٠٢٧</span><h1 style="font-size:112px">سهرة راس السنة؟</h1><p>فئة جديدة باللعبة: ٣٠ بطاقة شتوية ❄️</p></div>
+<div style="position:absolute;top:760px;left:90px;right:90px;display:grid;grid-template-columns:1fr 1fr;gap:34px">
+<div class="card" style="height:330px;transform:rotate(-3deg)"><b style="font-size:62px">صوبة علاء الدين</b><span>Sobbet 3ala2 Id-Deen</span></div>
+<div class="card" style="height:330px;transform:rotate(3deg);background:#3b3f7a;box-shadow:0 14px 0 #262a5c"><b style="font-size:62px">عطلة الثلجة</b><span>3utlet Ith-Thaljeh</span></div></div>
+<img class="masc" src="{M('yay')}" style="width:440px;top:1150px;left:50%;transform:translateX(-50%)">''')
 
 # ---------- reel / TikTok covers (1080x1920; title in the middle third) ----------
 R = []

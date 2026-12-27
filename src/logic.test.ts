@@ -1,3 +1,4 @@
+import { arabicDigits, festiveYear, isFestive } from './lib/season';
 import { describe, expect, it } from 'vitest';
 import { CARDS, CATEGORIES } from './data/cards';
 import { DEFAULT_SETTINGS, DEFAULT_TEAMS, defaultPlayer, newGame, nextGuesser, normalizeSettings, reduce, winners, type Game, type Settings } from './game';
@@ -194,5 +195,29 @@ describe('review prompt timing', () => {
 
   it('never asks again after an answer', () => {
     expect(isDue({ ...FRESH, games: 50, done: true })).toBe(false);
+  });
+});
+
+describe('festive season', () => {
+  const d = (m: number, day: number, y = 2026) => new Date(y, m - 1, day);
+
+  it('is on from 20 December to 7 January and off otherwise', () => {
+    expect(isFestive(d(12, 19), '')).toBe(false);
+    expect(isFestive(d(12, 20), '')).toBe(true);
+    expect(isFestive(d(12, 31), '')).toBe(true);
+    expect(isFestive(d(1, 7, 2027), '')).toBe(true);
+    expect(isFestive(d(1, 8, 2027), '')).toBe(false);
+    expect(isFestive(d(6, 15), '')).toBe(false);
+  });
+
+  it('can be forced on or off from the address for previews', () => {
+    expect(isFestive(d(6, 15), '?festive=1')).toBe(true);
+    expect(isFestive(d(12, 25), '?festive=0')).toBe(false);
+  });
+
+  it('welcomes the coming year in December and the new one in January', () => {
+    expect(festiveYear(d(12, 25))).toBe(2027);
+    expect(festiveYear(d(1, 3, 2027))).toBe(2027);
+    expect(arabicDigits(2027)).toBe('٢٠٢٧');
   });
 });

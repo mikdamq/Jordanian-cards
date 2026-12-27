@@ -672,3 +672,79 @@ export function ConsentBanner({ forceOpen = false, onDone }: { forceOpen?: boole
     </div>
   );
 }
+
+const SNOWFLAKE: StitchArt = ['..b..', 'b.b.b', '.bbb.', 'b.b.b', '..b..'];
+
+/** Stitched snowflakes drifting down behind the home screen during the festive season. */
+export function Snowfall({ count = 18 }: { count?: number }) {
+  const flakes = useMemo(
+    () =>
+      Array.from({ length: count }, () => ({
+        left: Math.random() * 100,
+        delay: -Math.random() * 14,
+        duration: 9 + Math.random() * 7,
+        size: 12 + Math.random() * 14,
+        drift: (Math.random() - 0.5) * 60,
+      })),
+    [count],
+  );
+  return (
+    <div className="snowfall" aria-hidden>
+      {flakes.map((f, i) => (
+        <span
+          key={i}
+          style={
+            {
+              left: `${f.left}%`,
+              animationDelay: `${f.delay}s`,
+              animationDuration: `${f.duration}s`,
+              '--drift': `${f.drift}px`,
+            } as CSSProperties
+          }
+        >
+          <Stitch art={SNOWFLAKE} size={f.size} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Bursts of stitches, like fireworks, for the winner screen at New Year. */
+export function Fireworks({ bursts = 5 }: { bursts?: number }) {
+  const shots = useMemo(
+    () =>
+      Array.from({ length: bursts }, (_, i) => ({
+        x: 12 + Math.random() * 76,
+        y: 8 + Math.random() * 38,
+        delay: i * 0.55 + Math.random() * 0.3,
+        color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+      })),
+    [bursts],
+  );
+  return (
+    <div className="fireworks" aria-hidden>
+      {shots.map((s, i) => (
+        <span key={i} className="fireworks__burst" style={{ left: `${s.x}%`, top: `${s.y}%`, animationDelay: `${s.delay}s` } as CSSProperties}>
+          {Array.from({ length: 12 }, (_, k) => (
+            <svg
+              key={k}
+              viewBox="0 0 1 1"
+              style={{ '--angle': `${k * 30}deg`, stroke: s.color, animationDelay: `${s.delay}s` } as CSSProperties}
+            >
+              <path d="M.15 .15L.85 .85M.85 .15L.15 .85" />
+            </svg>
+          ))}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Gold "سنة حلوة ٢٠٢٧" ribbon under the logo during the festive season. */
+export function YearBadge({ year }: { year: string }) {
+  return (
+    <p className="year-badge">
+      <span aria-hidden>✨</span> سنة حلوة <b>{year}</b> <span aria-hidden>🎆</span>
+    </p>
+  );
+}

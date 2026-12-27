@@ -14,6 +14,7 @@ export type CategoryId =
   | 'amman'
   | 'ramadan'
   | 'actions'
+  | 'newyear'
   | 'shabab';
 
 export type Difficulty = 1 | 2 | 3;
@@ -49,6 +50,7 @@ export const CATEGORIES: Category[] = [
   { id: 'amman', ar: 'عمّان وأحيائها', arabizi: '3amman w A7ya2ha', emoji: '🏙️' },
   { id: 'ramadan', ar: 'رمضان والعيد', arabizi: 'Ramadan w Il-3eid', emoji: '🌙' },
   { id: 'actions', ar: 'أفعال وحركات', arabizi: 'Af3al w 7arakat', emoji: '🤸' },
+  { id: 'newyear', ar: 'راس السنة والشتوية', arabizi: 'Ras Is-Saneh w Ish-Shitwiyyeh', emoji: '🎆' },
   { id: 'shabab', ar: 'شباب', arabizi: 'Shabab', emoji: '😎' },
 ];
 
@@ -557,6 +559,38 @@ const RAW: Record<CategoryId, Row[]> = {
     ['بتدفش سيارة', 'Btidfish Sayyara', 2],
     ['بتحمل شنطة تقيلة', 'Btu7mul Shanta T2eeleh', 1],
     ['بتمسك دبّانة', 'Btimsik Dibbaneh', 2],
+  ],
+  newyear: [
+    ['العد التنازلي', 'Il-3add It-Tanazuli', 2],
+    ['ألعاب نارية', 'Al3ab Nariyyeh', 1],
+    ['قرارات السنة الجديدة', 'Qararat Is-Saneh Ij-Jdeedeh', 3],
+    ['سهرة راس السنة', 'Sahret Ras Is-Saneh', 2],
+    ['كل سنة وانتو سالمين', 'Kul Saneh w Intu Salmeen', 2],
+    ['روزنامة جديدة', 'Roznameh Jdeedeh', 2],
+    ['الساعة ١٢ بالليل', 'Is-Sa3a 12 bil-Leil', 2],
+    ['بتكتب السنة القديمة بالغلط', 'Btiktib Is-Saneh Il-2adeemeh', 3],
+    ['اشتراك جيم أول السنة', 'Ishtirak Gym Awwal Is-Saneh', 2],
+    ['صورة جماعية بنص الليل', 'Soora Jama3iyyeh b-Nuss Il-Leil', 2],
+    ['النشامى بكأس العالم ٢٠٢٦', 'Il-Nashama b-Ka2s Il-3alam 2026', 2],
+    ['صوبة', 'Sobba', 1],
+    ['صوبة علاء الدين', 'Sobbet 3ala2 Id-Deen', 3],
+    ['كستنا عالصوبة', 'Kastana 3as-Sobba', 2],
+    ['بطاطا عالصوبة', 'Batata 3as-Sobba', 2],
+    ['عطلة الثلجة', '3utlet Ith-Thaljeh', 2],
+    ['رجل الثلج', 'Rajol Ith-Thalj', 1],
+    ['حرب ثلج', '7arb Thalj', 1],
+    ['بترجف من البرد', 'Btirjif min Il-Bard', 1],
+    ['شمسية قلبها الهوا', 'Shamsiyyeh 2alabha Il-Hawa', 2],
+    ['جاكيت فرو', 'Jacket Farw', 1],
+    ['بطانية', 'Battaniyyeh', 1],
+    ['جرابات صوف', 'Jrabat Soof', 1],
+    ['تسخين السيارة الصبح', 'Taskheen Is-Sayyara Is-Sub7', 2],
+    ['تستنى السخّان', 'Tistanna Is-Sakhkhan', 2],
+    ['منخفض جوي', 'Munkhafad Jawwi', 3],
+    ['النشرة الجوية', 'In-Nashra Ij-Jawwiyyeh', 2],
+    ['تخزين خبز قبل الثلجة', 'Takhzeen Khubz 2abl Ith-Thaljeh', 3],
+    ['تزحلق عالجليد', 'Tazahlo2 3al-Jaleed', 2],
+    ['كاسة شاي سخنة', 'Kaset Shai Sukhneh', 1],
   ],
   shabab: [
     ['واسطة', 'Wasta', 1],

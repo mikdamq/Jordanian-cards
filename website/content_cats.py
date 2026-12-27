@@ -72,6 +72,9 @@ CAT = {
   'actions': ('بتسبح، بتطبخ، بتعطس، بتنفخ بالون: أفعال وحركات تمثيل صافي.',
               'Swimming, cooking, sneezing, blowing up a balloon: pure mime actions.',
               'الصغار ومين أسرع؟', 'Kids, and the who’s fastest mode'),
+  'newyear': ('العد التنازلي، ألعاب نارية، صوبة علاء الدين، كستنا عالصوبة، عطلة الثلجة: سهرة راس السنة وشتوية الأردن.',
+              'The countdown, fireworks, the Aladdin heater, chestnuts on the heater, a snow day: New Year’s Eve and a Jordanian winter.',
+              'سهرة راس السنة وقعدات الشتوية', 'New Year’s Eve and cosy winter nights'),
   'shabab': ('واسطة، مفلس آخر الشهر، فويس عشر دقايق، ستوري انستغرام: باكيت الشباب الأجرأ شوي.',
              'Wasta, broke at the end of the month, a ten-minute voice note, an Instagram story: the slightly cheekier Shabab pack.',
              'سهرات الصحاب والجامعة', 'Friends’ nights and university crowds'),
@@ -117,6 +120,8 @@ TIPS = {
               ['Act the moments: the iftar cannon, the first date, the mesaharati with his drum, the lantern.', 'For Eid, act the eidiyeh money, ma’amoul and new clothes.', 'Perfect for family Ramadan nights.']),
   'actions': (['هاي الفئة كلها حركات، فاعمل الفعل نفسه.', 'بلّش بطيء وواضح، وبعدين زيد.', 'مناسبة كتير للصغار، ولأوّل مرة بتلعبوا.'],
               ['This category is pure mime: just do the action.', 'Start slow and clear, then build up.', 'Ideal for kids and for your first game.']),
+  'newyear': (['مثّل البرد قبل أي إشي: ارجف، افرك إيديك، والبس الجاكيت بالهوا.', 'للعد التنازلي استعمل أصابعك، وللألعاب النارية فتّح إيديك لفوق.', 'فئة مثالية لسهرة راس السنة وقعدة الصوبة.'],
+              ['Act the cold first: shiver, rub your hands, put on an imaginary jacket.', 'Use your fingers for the countdown, and burst your hands upwards for fireworks.', 'Perfect for New Year’s Eve and nights around the heater.']),
   'shabab': (['بطاقات أجرأ شوي عن حياة الشباب: الواسطة، آخر الشهر، الفويس نوت الطويل.', 'بالغ بالتمثيل، هون المبالغة هي النكتة.', 'الباكيت اختياري، فشغّلوه بس إذا السهرة بتناسب.'],
              ['Slightly cheekier cards about young life: wasta, broke at the end of the month, the endless voice note.', 'Exaggerate: here over-acting is the joke.', 'The pack is optional, so switch it on only when the crowd suits it.']),
 }

@@ -177,6 +177,18 @@ export const CATEGORY_ART: Record<CategoryId, StitchArt> = {
     '..k....k..',
     '.k......k.',
   ],
+  // Snowflake with a gold heart, for New Year's Eve and Jordanian winter
+  newyear: [
+    '....b....',
+    '.b..b..b.',
+    '..b.b.b..',
+    '...bbb...',
+    'bbbbybbbb',
+    '...bbb...',
+    '..b.b.b..',
+    '.b..b..b.',
+    '....b....',
+  ],
   // Cool face with sunglasses
   shabab: [
     '...yyyyy...',

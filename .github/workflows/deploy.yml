@@ -3,6 +3,12 @@ name: Deploy
 # On every push to main:
 # 1. Build the game and the website into one folder: the website at /, the game at /play/.
 # 2. Upload it to walakelmeh.com on the Namecheap hosting over FTPS (skipped until the FTP secrets exist).
+#
+# Players are never caught mid-update: FTP copies files one by one, so the upload runs in two
+# passes. Pass 1 (out/stage1) sends everything new while the game's entry files (index.html,
+# sw.js) stay on the previous release; pass 2 (out/site) then switches only those. The previous
+# release's hashed JS/CSS also stay on the server for one more release, so a page loaded just
+# before the switch keeps working.
 
 on:
   push:
@@ -45,10 +51,33 @@ jobs:
           cp -a dist/. site/play/
           cp website/deploy/play.htaccess site/play/.htaccess
           test -f site/index.html && test -f site/play/index.html && test -f site/api/send.php && test -f site/.htaccess
+      - name: Build the previous release's game (for the safe two-pass upload)
+        run: |
+          prev=$(git rev-parse --verify --quiet HEAD^1 || true)
+          if [ -z "$prev" ]; then echo "::notice::No previous release to keep."; exit 0; fi
+          git worktree add --detach ../prev "$prev"
+          if (cd ../prev && npm ci --no-audit --no-fund && npx vite build --outDir ../prev-dist); then
+            echo "Previous release built from $prev"
+          else
+            echo "::warning::Could not rebuild the previous release; this deploy keeps only the new files."
+            rm -rf ../prev-dist
+          fi
+      - name: Prepare both upload passes
+        run: |
+          mkdir -p out
+          if [ -d ../prev-dist/assets ]; then
+            # Keep last release's hashed files one more release (never overwrite new ones).
+            cp --update=none ../prev-dist/assets/* site/play/assets/
+          fi
+          cp -a site out/site
+          cp -a site out/stage1
+          for f in index.html sw.js; do
+            if [ -f "../prev-dist/$f" ]; then cp "../prev-dist/$f" "out/stage1/play/$f"; fi
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: site
-          path: site
+          path: out
           include-hidden-files: true
 
   hosting:
@@ -61,8 +90,20 @@ jobs:
         if: env.FTP_SERVER != ''
         with:
           name: site
-          path: site
-      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+          path: out
+      - name: Pass 1 of 2, new files with the game's entry files still on the previous release
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        if: env.FTP_SERVER != ''
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          timeout: 120000
+          local-dir: out/stage1/
+          server-dir: ${{ vars.FTP_DIR || './' }}
+      - name: Pass 2 of 2, switch the game to the new release
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         if: env.FTP_SERVER != ''
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -71,7 +112,7 @@ jobs:
           protocol: ftps
           # The default 30 s control timeout can lapse while the game's largest file uploads.
           timeout: 120000
-          local-dir: site/
+          local-dir: out/site/
           server-dir: ${{ vars.FTP_DIR || './' }}
       - if: env.FTP_SERVER == ''
         run: echo "::notice::FTP secrets are not set yet, so nothing was uploaded to walakelmeh.com."

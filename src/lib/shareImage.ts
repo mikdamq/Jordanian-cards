@@ -1,5 +1,6 @@
 import { avatarById, TATREEZ_BAND, type StitchArt } from '../art';
 import { SITE_URL } from '../config';
+import { arabicDigits, festiveYear, isFestive } from './season';
 import type { Team } from '../game';
 
 const W = 1080;
@@ -201,9 +202,19 @@ export async function renderResultImage({ teams, scores, winners }: ShareResult)
 
   band(ctx, H - 200, 10);
 
-  ctx.fillStyle = C.muted;
+  const festive = isFestive();
+  if (festive) {
+    // Stitched snowflakes either side of the wordmark, and a gold New Year line.
+    const flake: StitchArt = ['..b..', 'b.b.b', '.bbb.', 'b.b.b', '..b..'];
+    for (const [x, y, cell] of [[110, 250, 14], [890, 250, 14], [200, 330, 9], [820, 335, 9]] as const) stitches(ctx, flake, x, y, cell);
+  }
+  ctx.fillStyle = festive ? '#a8740f' : C.muted;
   ctx.font = '700 34px Almarai, Cairo, sans-serif';
-  ctx.fillText('العبوها مع عيلتكم وصحابكم 👇', W / 2, H - 92);
+  ctx.fillText(
+    festive ? `✨ سنة حلوة ${arabicDigits(festiveYear())} · العبوها بسهرة راس السنة 🎆` : 'العبوها مع عيلتكم وصحابكم 👇',
+    W / 2,
+    H - 92,
+  );
   ctx.fillStyle = C.red;
   ctx.direction = 'ltr';
   ctx.font = '700 32px Almarai, Cairo, sans-serif';

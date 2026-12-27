@@ -41,6 +41,7 @@ CATEGORIES = [  # id, Arabic, English (card counts are added below from the game
     ('amman', 'عمّان وأحيائها', 'Amman'),
     ('ramadan', 'رمضان والعيد', 'Ramadan & Eid'),
     ('actions', 'أفعال وحركات', 'Actions'),
+    ('newyear', 'راس السنة والشتوية', 'New Year & Winter'),
     ('shabab', 'باكيت الشباب', 'Shabab Pack'),
 ]
 if {c[0] for c in CATEGORIES} != set(COUNTS):
