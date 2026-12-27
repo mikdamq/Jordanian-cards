@@ -6,6 +6,8 @@ OUT = os.path.join(REPO, 'brand', 'social')
 F = lambda *p: 'file://' + os.path.join(REPO, *p)
 M = lambda k: F('brand', 'mascot', 'svg', f'shammogh-{k}.svg')
 ART = lambda k: F('website', 'out', 'assets', 'art', k + '.svg')
+sys.path.insert(0, os.path.join(REPO, 'website'))
+from cards_data import TOTAL, N_CATS, ar as AR  # card counts straight from the game
 RAW = lambda k: F('brand', 'store', 'raw', k + '.png')
 HANDLE = '@walakelmeh'
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@800&family=Cairo:wght@600;800&display=swap">'
@@ -62,7 +64,7 @@ post('three-modes', 'cream', f'''<div class="band" style="top:0"></div>
 {foot('cream')}''')
 cats = ['food', 'places', 'screen', 'life', 'sayings', 'heritage', 'animals', 'weddings', 'nineties']
 post('categories', 'red', f'''<div class="band dark" style="top:0"></div>
-<div style="position:absolute;top:110px;left:0;right:0;text-align:center;display:grid;gap:10px"><h1>٥١٠ بطاقة</h1><p style="color:#ffd9d3">١٦ فئة… من المنسف للجاهة</p></div>
+<div style="position:absolute;top:110px;left:0;right:0;text-align:center;display:grid;gap:10px"><h1>{AR(TOTAL)} بطاقة</h1><p style="color:#ffd9d3">{AR(N_CATS)} فئة… من المنسف للجاهة</p></div>
 <div style="position:absolute;top:420px;left:150px;right:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px">{''.join(f'<div style="aspect-ratio:1;background:#f6efe3;border-radius:36px;display:grid;place-items:center;outline:4px dashed #e8c9b4;outline-offset:-14px"><img src="{ART("cat-" + c)}" style="width:62%"></div>' for c in cats)}</div>
 {foot('red', False)}''')
 post('saying', 'night', f'''<div class="band" style="top:0"></div>
@@ -97,6 +99,34 @@ post('new-year', 'night', f'''<div class="band" style="top:0"></div>{SNOW_POST}
 <div class="card" style="position:absolute;top:620px;left:330px;right:100px;height:390px;transform:rotate(3deg)"><b style="font-size:82px">كستنا عالصوبة</b><span>Kastana 3as-Sobba</span></div>
 <p style="position:absolute;top:1060px;right:100px;font-weight:800;color:#ddae4a">❄️ فئة جديدة: راس السنة والشتوية</p>
 <img class="masc" src="{M('yay')}" style="width:390px;bottom:110px;left:30px">{foot('night', False)}''')
+
+# ---------- winter 2027 month (28 Dec – 26 Jan) ----------
+post('happy-2027', 'night', f'''<div class="band" style="top:0"></div>{SNOW_POST}
+<div style="position:absolute;top:120px;left:0;right:0;text-align:center;display:grid;gap:4px"><span class="chip" style="justify-self:center;{GOLD}">✨ كل سنة وانتو سالمين</span>
+<h1 style="font-size:116px;margin-top:20px">سنة حلوة</h1><b style="font:800 230px/1 Almarai,sans-serif;color:#ddae4a">٢٠٢٧</b>
+<p style="margin-top:18px">أول سهرة بالسنة… خلّوها ولا كلمة 🎆</p></div>
+<img class="masc" src="{M('yay')}" style="width:500px;bottom:100px;left:50%;transform:translateX(-50%)">{foot('night', False)}''')
+post('winter-card', 'cream', f'''<div class="band" style="top:0"></div>
+<div style="position:absolute;top:110px;left:0;right:0;text-align:center;display:grid;gap:14px"><span class="chip" style="justify-self:center">❄️ راس السنة والشتوية</span><h2>مين بيقدر يمثّلها؟</h2></div>
+<div class="card" style="position:absolute;top:400px;left:150px;right:150px;height:540px;background:#3b3f7a;box-shadow:0 14px 0 #262a5c"><b style="font-size:84px">صوبة علاء الدين</b><span style="color:#d7d9f5">Sobbet 3ala2 Id-Deen</span></div>
+<img class="masc" src="{M('think')}" style="width:300px;bottom:110px;left:40px">
+<p style="position:absolute;bottom:150px;right:70px;width:640px;text-align:right">اكتبوا بالتعليقات كيف بتمثّلوها 👇</p>{foot('cream', False)}''')
+post('snow-day', 'night', f'''<div class="band" style="top:0"></div>{SNOW_POST}
+<div style="position:absolute;top:130px;left:0;right:0;text-align:center;display:grid;gap:16px"><h1 style="font-size:130px;color:#f4ecdd">إذا ثلجت…</h1><p>بتعرفوا شو تلعبوا ❄️</p></div>
+<div style="position:absolute;top:500px;left:90px;right:90px;display:grid;grid-template-columns:1fr 1fr;gap:34px">
+<div class="card" style="height:300px;transform:rotate(-3deg);background:#3b3f7a;box-shadow:0 14px 0 #262a5c"><b style="font-size:66px">عطلة الثلجة</b><span style="color:#d7d9f5">3utlet Ith-Thaljeh</span></div>
+<div class="card" style="height:300px;transform:rotate(3deg)"><b style="font-size:66px">حرب ثلج</b><span>7arb Thalj</span></div></div>
+<img class="masc" src="{M('laugh')}" style="width:430px;bottom:100px;left:50%;transform:translateX(-50%)">{foot('night', False)}''')
+post('school-holiday', 'cream', f'''<div class="band" style="top:0"></div>
+<div style="position:absolute;top:120px;right:80px;left:80px;display:grid;gap:22px"><span class="chip" style="justify-self:start">🎒 عطلة نص السنة</span><h1 style="font-size:112px">العطلة بلّشت؟</h1>
+<p style="max-width:640px">الولاد بالبيت، والسهرة جاهزة: العبوا ولا كلمة مع العيلة 🎭</p></div>
+<img class="masc" src="{M('cool')}" style="width:600px;bottom:110px;left:40px">{foot('cream')}''')
+post('ramadan-soon', 'night', f'''<div class="band" style="top:0"></div>
+<div style="position:absolute;top:120px;left:0;right:0;text-align:center;display:grid;gap:18px"><span class="chip" style="justify-self:center;{GOLD}">🌙 رمضان قرّب</span><h1 style="font-size:100px">سهرات رمضان جاهزة</h1><p>فئة «رمضان والعيد» باللعبة… من السحور للعيدية</p></div>
+<div style="position:absolute;top:590px;left:90px;right:90px;display:grid;grid-template-columns:1fr 1fr;gap:34px">
+<div class="card" style="height:300px;transform:rotate(-3deg)"><b style="font-size:66px">مسحّراتي</b><span>Mesa7arati</span></div>
+<div class="card" style="height:300px;transform:rotate(3deg);background:#4f6b2c;box-shadow:0 14px 0 #2f5f22"><b style="font-size:54px">بسطة قطايف</b><span>Bastet 2atayef</span></div></div>
+<img class="masc" src="{M('wink')}" style="width:400px;bottom:100px;left:50%;transform:translateX(-50%)">{foot('night', False)}''')
 
 # ---------- stories (1080x1920; keep the top 250px and bottom 300px clear) ----------
 S = []
