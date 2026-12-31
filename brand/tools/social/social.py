@@ -176,6 +176,26 @@ reel('auntie-mansaf', 'cream', 'لما خالتك تمثّل «منسف» 😂',
 reel('family-vs-friends', 'red', 'العيلة ضد الصحاب: مين بيفوز؟', 'compete')
 reel('impossible-card', 'night', 'أصعب بطاقة باللعبة 😳', 'shock')
 
+# ---------- covers and banners (each platform crops differently; everything that matters sits in its safe box) ----------
+C = []
+def cover(name, w, h, safe):
+    sx, sy, sw, sh = safe
+    k = min(sh, sw * .4)   # content scale: fits the safe box both ways
+    b = min(h, sh * 1.5)   # decoration size, so cards stay small on tall banners
+    deco = ''.join(f'<div class="card" style="position:absolute;{pos};width:{b * .62:.0f}px;height:{b * .42:.0f}px;transform:rotate({rot}deg);border-radius:{b * .05:.0f}px;outline-offset:-{b * .03:.0f}px;box-shadow:0 {b * .02:.0f}px 0 #8e0e16;opacity:.9"><b style="font-size:{b * .1:.0f}px">{t}</b></div>'
+                   for pos, rot, t in ((f'left:{w * .015:.0f}px;top:{h * .12:.0f}px', -8, 'منسف'), (f'left:{w * .07:.0f}px;bottom:-{b * .16:.0f}px', 6, 'عالجبين'), (f'right:-{b * .16:.0f}px;bottom:{h * .1:.0f}px', 7, 'يا زلمة!')))
+    C.append((f'cover-{name}', w, h, doc(w, h, 'cream', f'''<div class="band" style="top:0;height:{max(10, h * .03):.0f}px"></div>{deco}
+<div style="position:absolute;left:{sx}px;top:{sy}px;width:{sw}px;height:{sh}px;display:flex;align-items:center;justify-content:center;gap:{k * .08:.0f}px">
+<img class="masc" src="{M('wave')}" style="position:static;height:{k * .9:.0f}px">
+<div style="display:grid;gap:{k * .05:.0f}px;justify-items:start"><img src="{LOCK['cream']}" style="height:{k * .26:.0f}px">
+<p style="font:800 {k * .1:.0f}px/1.3 Almarai,sans-serif;color:#2a1f1a;white-space:nowrap">مثّلها… بس ولا كلمة!</p>
+<span class="chip" style="font-size:{k * .065:.0f}px;padding:{k * .02:.0f}px {k * .06:.0f}px;direction:ltr">walakelmeh.com</span></div></div>''')))
+cover('facebook', 1640, 624, (330, 0, 1110, 624))           # phones show the middle 1110 px; the page picture sits bottom-left
+cover('x', 1500, 500, (380, 70, 1040, 360))                  # the profile picture covers the bottom-left corner
+cover('linkedin-company', 1128, 191, (230, 0, 880, 191))     # the logo overlaps the left end
+cover('linkedin-profile', 1584, 396, (440, 0, 1100, 396))    # the photo overlaps the bottom-left
+cover('youtube', 2560, 1440, (507, 508, 1546, 423))          # the middle 1546x423 shows on every device
+
 # ---------- profile + highlights ----------
 X = []
 X.append(('profile-patch', 1080, 1080, doc(1080, 1080, 'cream', f'<img src="{F("brand","logo","symbol","symbol-primary.svg")}" style="position:absolute;inset:150px;width:780px">')))
@@ -196,8 +216,8 @@ def render(items, sub):
         jobs.append({'src': f, 'out': os.path.join(d, name + '.png'), 'w': w, 'h': h})
     return jobs
 ONLY = set(sys.argv[1:])  # optional: render just these names, e.g. post-10-one-month
-P, S, R, X = ([i for i in L if not ONLY or i[0] in ONLY] for L in (P, S, R, X))
-jobs = render(P, 'posts') + render(S, 'stories') + render(R, 'reel-covers') + render(X, 'profile')
+P, S, R, X, C = ([i for i in L if not ONLY or i[0] in ONLY] for L in (P, S, R, X, C))
+jobs = render(P, 'posts') + render(S, 'stories') + render(R, 'reel-covers') + render(X, 'profile') + render(C, 'covers')
 json.dump(jobs, open(os.path.join(HERE, 'jobs.json'), 'w'))
 open(os.path.join(HERE, 'render.cjs'), 'w').write('''const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const jobs = require(process.argv[2]);

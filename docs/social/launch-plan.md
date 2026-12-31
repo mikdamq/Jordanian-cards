@@ -16,6 +16,20 @@ Handle: **@walakelmeh** on every platform (placeholder until the accounts exist;
 | Link | walakelmeh.com |
 | Highlights | `profile/highlight-*.png`: كيف تلعب · الفئات · شمّوغ · سهراتكم · للمقاهي · قريباً |
 
+## Covers and banners
+
+In `brand/social/covers/`. Everything that matters (Shammogh, the logo, «مثّلها… بس ولا كلمة!» and walakelmeh.com) sits in the middle, inside the area each platform shows on both phones and computers. The red cards at the edges can be cropped.
+
+| Platform | File | Size | Where to upload |
+| --- | --- | --- | --- |
+| Facebook Page | `cover-facebook.png` | 1640×624 | Page → Edit cover photo |
+| X | `cover-x.png` | 1500×500 | Profile → Edit profile → header |
+| LinkedIn company page | `cover-linkedin-company.png` | 1128×191 | Page admin view → Edit page → Cover image |
+| LinkedIn personal profile | `cover-linkedin-profile.png` | 1584×396 | Your profile → the pencil on the background photo |
+| YouTube | `cover-youtube.png` | 2560×1440 | YouTube Studio → Customisation → Branding → Banner image |
+
+Instagram, TikTok and WhatsApp have no cover; they use the profile picture only.
+
 ## The 10 launch posts (1080×1350)
 
 Post them in this order, so post 1 ends up bottom-right of the first 3×3 grid and post 9 top-left. Post 10 marks one month and opens the next row. Dates are from the launch month in the marketing plan.
