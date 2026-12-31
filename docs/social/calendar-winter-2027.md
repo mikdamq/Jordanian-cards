@@ -4,6 +4,7 @@
 
 Every posting day has a reminder at **8:40 am Amman time** in the Claude app with that day's picture, caption, hashtags and alt text. The reminder reads this file: one `## YYYY-MM-DD` section per day. To change the plan, edit the section (or move it to a new date).
 
+- **When sending a post to Mikdam, put the caption and its hashtags together in one copy block** (caption, blank line, hashtags), so they can be copied in one go.
 - Pictures: `brand/social/posts/` and `brand/social/stories/`, made by `brand/tools/social/social.py`
 - Alt text: Instagram → after choosing the picture, **Next → Advanced settings → Accessibility → Write alt text**
 - Stories: keep Instagram's own sticker (poll, countdown, link) inside the empty box on the picture
